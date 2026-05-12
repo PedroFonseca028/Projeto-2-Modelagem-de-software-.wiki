@@ -1,5 +1,0 @@
-## [👤 Casos de Uso]()
-## [👤 Diagramas de Atividades]()
-## [👤 Diagramas de Sequência]()
-## [👤 Diagramas de Estados]()
-## [👤 Diagrama de Classe]()
