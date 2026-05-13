@@ -44,9 +44,8 @@
 | Descrição breve | Permitir que o cliente desbloqueie um veículo por meio de QR Code para iniciar a viagem. |
 | Ator | Cliente |
 | Fluxo principal | 1. Cliente seleciona desbloqueio.<br>2. Lê QR Code.<br>3. Sistema identifica o veículo.<br>4. Valida disponibilidade ou reserva.<br>5. Envia comando de desbloqueio.<br>6. Altera estado para em uso.<br>7. Inicia registro da viagem. |
-| Fluxo Alternativo [FA001] | **Aplicação de limite de velocidade**<br>1. Sistema identifica entrada em zona restrita.<br>2. Aciona firmware.<br>3. Aplica limite eletrônico. |
-| Fluxo Alternativo [FA002] | **QR Code inválido**<br>1. Sistema identifica QR Code inválido.<br>2. Informa erro.<br>3. Cliente realiza nova tentativa. |
-| Fluxo Alternativo [FA003] | **Falha no desbloqueio**<br>1. Veículo não responde ao comando.<br>2. Sistema informa falha temporária. |
+| Fluxo Alternativo [FA001] | **QR Code inválido**<br>1. Sistema identifica QR Code inválido.<br>2. Informa erro.<br>3. Cliente realiza nova tentativa. |
+| Fluxo Alternativo [FA002] | **Falha no desbloqueio**<br>1. Veículo não responde ao comando.<br>2. Sistema informa falha temporária. |
 
 ## UC05 - Encerrar Viagem
 
