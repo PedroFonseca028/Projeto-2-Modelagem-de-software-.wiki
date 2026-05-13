@@ -1,3 +1,6 @@
+
+![](https://github.com/PedroFonseca028/Projeto-2-Modelagem-de-software-/blob/main/projeto2_modelagem.png)
+
 # Casos de Uso — Sistema de Micromobilidade Urbana
 
 ## UC01 - Cadastrar-se
