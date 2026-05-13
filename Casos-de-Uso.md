@@ -90,8 +90,8 @@
 | Identificação | UC08 - Gerenciar Frota |
 | Descrição breve | Permitir que o administrador acompanhe a frota por GPS, localização, bateria e estado operacional dos veículos. |
 | Ator | Administrador |
-| Fluxo principal | 1. Administrador acessa painel de frota.<br>2. Sistema apresenta veículos em lista e mapa.<br>3. Executa monitoramento.<br>4. Exibe GPS, localização, bateria e status.<br>5. Administrador consulta ou filtra.<br>6. Sistema atualiza visualização. |
-| Fluxo Alternativo [FA001] | **Identificação de criticidade**<br>1. Sistema identifica veículo com bateria abaixo de 10% ou defeito reportado.<br>2. Gera ordem de serviço.<br>3. Disponibiliza para a equipe operacional. |
+| Fluxo principal | 1. Administrador acessa painel de frota.<br>2. Sistema apresenta veículos em lista e mapa.<br>3. Sistema executa monitoramento da frota.<br>4. Sistema exibe GPS, localização, bateria e status operacional dos veículos.<br>5. Administrador consulta veículos específicos ou aplica filtros.<br>6. Sistema atualiza a visualização conforme os critérios selecionados. |
+| Fluxo Alternativo [FA001] | **Geração de ordem de serviço**<br>1. Sistema identifica veículo com bateria abaixo de 10% ou com defeito reportado.<br>2. Sistema gera ordem de serviço para atendimento operacional.<br>3. Sistema disponibiliza a ordem para execução pela equipe operacional. |
 | Fluxo Alternativo [FA002] | **Falha de telemetria**<br>1. Sistema informa indisponibilidade temporária dos dados de monitoramento. |
 
 ## UC09 - Gerenciar Tarifas
