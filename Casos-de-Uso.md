@@ -93,10 +93,10 @@
 | Identificação | UC08 - Gerenciar Frota |
 | Descrição breve | Permitir que o administrador acompanhe a frota por GPS, localização, bateria e estado operacional dos veículos. |
 | Ator | Administrador |
-| Fluxo principal | 1. Administrador acessa painel de frota.<br>2. Sistema apresenta veículos em lista e mapa.<br>3. Sistema executa monitoramento da frota.<br>4. Sistema exibe GPS, localização, bateria e status operacional dos veículos.<br>5. Administrador consulta veículos específicos ou aplica filtros.<br>6. Sistema atualiza a visualização conforme os critérios selecionados. |
-| Fluxo Alternativo [FA001] | **Geração de ordem de serviço**<br>1. Sistema identifica veículo com bateria abaixo de 10% ou com defeito reportado.<br>2. Sistema gera ordem de serviço para atendimento operacional.<br>3. Sistema disponibiliza a ordem para execução pela equipe operacional. |
-| Fluxo Alternativo [FA002] | **Falha de telemetria**<br>1. Sistema informa indisponibilidade temporária dos dados de monitoramento. |
-
+| Fluxo principal | 1. Administrador acessa o painel de frota.<br>2. Sistema apresenta os veículos cadastrados em lista e mapa.<br>3. Sistema exibe informações de localização, GPS, bateria e status operacional atual dos veículos.<br>4. Administrador consulta veículos específicos ou aplica filtros (por região, estado ou bateria).<br>5. Sistema atualiza a visualização conforme os critérios selecionados. |
+| Fluxo Alternativo [FA001] | **Monitoramento contínuo da frota**<br>1. Sistema coleta periodicamente dados de GPS, bateria e estado operacional de cada veículo.<br>2. Sistema atualiza automaticamente no painel a posição e o status dos veículos.<br>3. Sistema destaca visualmente veículos com bateria baixa ou com defeito reportado. |
+| Fluxo Alternativo [FA002] | **Geração de ordem de serviço**<br>1. Sistema identifica veículo com bateria abaixo de 10% ou com defeito reportado.<br>2. Sistema gera ordem de serviço para atendimento operacional.<br>3. Sistema disponibiliza a ordem de serviço para execução pela equipe operacional. |
+| Fluxo Alternativo [FA003] | **Falha de telemetria**<br>1. Sistema identifica indisponibilidade temporária dos dados de GPS, bateria ou estado operacional.<br>2. Sistema informa a falha ao administrador e pode exibir os últimos dados conhecidos. |
 ## UC09 - Gerenciar Tarifas
 
 | Campo | Descrição |
@@ -143,18 +143,7 @@
 | Fluxo Alternativo [FA001] | **Atualização parcial**<br>1. Sistema atualiza apenas o conjunto específico de regras alteradas. |
 | Fluxo Alternativo [FA002] | **Dados normativos inválidos**<br>1. Sistema rejeita atualização inválida.<br>2. Informa a falha ao regulamentador. |
 
-## UC13 - Monitorar Veículos
-
-| Campo | Descrição |
-|---|---|
-| Identificação | UC13 - Monitorar Veículos |
-| Descrição breve | Permitir que o sistema monitore os veículos para apoiar o gerenciamento da frota. |
-| Ator | Administrador |
-| Fluxo principal | 1. Sistema coleta dados de GPS, bateria e estado operacional.<br>2. Consolida informações.<br>3. Identifica posição e condição de cada veículo.<br>4. Disponibiliza os dados monitorados para o gerenciamento da frota. |
-| Fluxo Alternativo [FA001] | **Detecção de condição crítica**<br>1. Sistema identifica veículo com bateria abaixo de 10% ou defeito reportado.<br>2. Sinaliza criticidade. |
-| Fluxo Alternativo [FA002] | **Falha de monitoramento**<br>1. Sistema registra indisponibilidade de GPS, bateria ou telemetria. |
-
-## UC14 - Gerenciar Transação
+## UC13 - Gerenciar Transação
 
 | Campo | Descrição |
 |---|---|
@@ -165,7 +154,7 @@
 | Fluxo Alternativo [FA001] | **Transação recusada**<br>1. Sistema registra recusa.<br>2. Sinaliza pendência financeira. |
 | Fluxo Alternativo [FA002] | **Indisponibilidade do serviço externo**<br>1. Sistema registra falha temporária.<br>2. Permite nova tentativa posterior. |
 
-## UC15 - Aplicar Limite de Velocidade
+## UC14 - Aplicar Limite de Velocidade
 
 | Campo | Descrição |
 |---|---|
@@ -176,7 +165,7 @@
 | Fluxo Alternativo [FA001] | **Retorno à velocidade normal**<br>1. Sistema identifica saída da zona restrita.<br>2. Remove a limitação. |
 | Fluxo Alternativo [FA002] | **Falha de comunicação com firmware**<br>1. Sistema registra falha de comunicação com firmware.<br>2. Mantém alerta operacional. |
 
-## UC16 - Realizar Manutenção
+## UC15 - Realizar Manutenção
 
 | Campo | Descrição |
 |---|---|
