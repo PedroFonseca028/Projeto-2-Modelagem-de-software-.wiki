@@ -1,5 +1,5 @@
 
-![](https://github.com/PedroFonseca028/Projeto-2-Modelagem-de-software-/blob/main/projeto2_modelagem.png)
+![](https://github.com/PedroFonseca028/Projeto-2-Modelagem-de-software-/blob/main/projeto2_modelagem.drawio%20(1).drawio.png)
 
 # Casos de Uso — Sistema de Micromobilidade Urbana
 
