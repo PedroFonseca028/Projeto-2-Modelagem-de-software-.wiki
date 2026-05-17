@@ -1,298 +1,288 @@
 ## UC01 - Cadastrar-se
-
 ```mermaid
 sequenceDiagram
-    actor Cliente
-    participant Sistema
+    actor ClienteAtor as Cliente
+    participant Cliente
 
-    Cliente->>Sistema: confirmarEmail(codigo)
-    activate Sistema
+    ClienteAtor->>Cliente: confirmarEmail(codigo)
+    activate Cliente
     alt Codigo valido
-        Sistema->>Sistema: atualizarDados(nome, email, documentoAcademico, dataNascimento)
-        Sistema-->>Cliente: cadastroConcluido
+        Cliente->>Cliente: atualizarDados(nome, email, documentoAcademico, dataNascimento)
+        Cliente-->>ClienteAtor: cadastroConcluido
     else Codigo invalido ou expirado
-        Sistema-->>Cliente: erroCodigo
+        Cliente-->>ClienteAtor: erroCodigo
     end
-    deactivate Sistema
+    deactivate Cliente
 ```
 
 ## UC02 - Consultar Veículos
-
 ```mermaid
 sequenceDiagram
-    actor Cliente
-    participant Sistema
+    actor ClienteAtor as Cliente
+    participant Cliente
     participant Veiculo
 
-    Cliente->>Sistema: visualizarVeiculosDisponiveis()
-    activate Sistema
-    Sistema->>Veiculo: atualizarPosicao(lat, lon)
+    ClienteAtor->>Cliente: visualizarVeiculosDisponiveis()
+    activate Cliente
+    Cliente->>Veiculo: atualizarPosicao(lat, lon)
     activate Veiculo
-    Veiculo-->>Sistema: veiculosDisponiveis
+    Veiculo-->>Cliente: veiculosDisponiveis
     deactivate Veiculo
-    Sistema-->>Cliente: detalhesVeiculos
-    deactivate Sistema
+    Cliente-->>ClienteAtor: detalhesVeiculos
+    deactivate Cliente
 ```
 
 ## UC03 - Reservar Veículo
-
 ```mermaid
 sequenceDiagram
-    actor Cliente
-    participant Sistema
+    actor ClienteAtor as Cliente
+    participant Cliente
     participant Veiculo
     participant Reserva
 
-    Cliente->>Sistema: solicitarReserva(veiculo)
-    activate Sistema
-    Sistema->>Veiculo: alterarEstado(reservado)
+    ClienteAtor->>Cliente: solicitarReserva(veiculo)
+    activate Cliente
+    Cliente->>Veiculo: alterarEstado(reservado)
     activate Veiculo
-    Veiculo-->>Sistema: estadoAtualizado
+    Veiculo-->>Cliente: estadoAtualizado
     deactivate Veiculo
-    Sistema->>Reserva: confirmar()
+    Cliente->>Reserva: confirmar()
     activate Reserva
     alt Reserva confirmada
-        Reserva-->>Cliente: reservaConfirmada
+        Reserva-->>ClienteAtor: reservaConfirmada
     else Reserva expirada
         Reserva->>Reserva: marcarExpirada()
         Reserva->>Veiculo: alterarEstado(disponivel)
         activate Veiculo
         Veiculo-->>Reserva: estadoAtualizado
         deactivate Veiculo
-        Reserva-->>Cliente: reservaExpirada
+        Reserva-->>ClienteAtor: reservaExpirada
     end
     deactivate Reserva
-    deactivate Sistema
+    deactivate Cliente
 ```
 
 ## UC04 - Desbloquear Veículo
-
 ```mermaid
 sequenceDiagram
-    actor Cliente
-    participant Sistema
+    actor ClienteAtor as Cliente
+    participant Cliente
     participant FirmwareVeiculo
     participant Veiculo
     participant Viagem
 
-    Cliente->>Sistema: iniciarViagem(reserva)
-    activate Sistema
-    Sistema->>FirmwareVeiculo: reportarStatusComunicacao()
+    ClienteAtor->>Cliente: iniciarViagem(reserva)
+    activate Cliente
+    Cliente->>FirmwareVeiculo: reportarStatusComunicacao()
     activate FirmwareVeiculo
     alt Comunicacao disponivel
-        FirmwareVeiculo-->>Sistema: statusOK
-        Sistema->>Veiculo: alterarEstado(emUso)
+        FirmwareVeiculo-->>Cliente: statusOK
+        Cliente->>Veiculo: alterarEstado(emUso)
         activate Veiculo
-        Veiculo-->>Sistema: estadoAtualizado
+        Veiculo-->>Cliente: estadoAtualizado
         deactivate Veiculo
-        Sistema->>Viagem: iniciar()
+        Cliente->>Viagem: iniciar()
         activate Viagem
-        Viagem-->>Cliente: viagemIniciada
+        Viagem-->>ClienteAtor: viagemIniciada
         deactivate Viagem
     else Falha no desbloqueio
-        FirmwareVeiculo-->>Cliente: falhaTemporaria
+        FirmwareVeiculo-->>ClienteAtor: falhaTemporaria
     end
     deactivate FirmwareVeiculo
-    deactivate Sistema
+    deactivate Cliente
 ```
 
 ## UC05 - Encerrar Viagem
-
 ```mermaid
 sequenceDiagram
-    actor Cliente
-    participant Sistema
+    actor ClienteAtor as Cliente
+    participant Cliente
     participant Zona
     participant Viagem
-    participant Tarifa
     participant PagamentoAPI
     participant Veiculo
 
-    Cliente->>Sistema: encerrarViagem(viagem)
-    activate Sistema
-    Sistema->>Zona: validarPosicao(posicao)
+    ClienteAtor->>Cliente: encerrarViagem(viagem)
+    activate Cliente
+
+    Cliente->>Zona: validarPosicao(posicao)
+    activate Zona
+
     alt Estacionamento permitido
-        Zona-->>Sistema: estacionamentoValido
-        Sistema->>Viagem: encerrar()
+        Zona-->>Cliente: estacionamentoValido
+        Cliente->>Viagem: encerrar()
         activate Viagem
-        Viagem->>Tarifa: calcularValor(distancia, tempo)
-        activate Tarifa
-        Tarifa-->>Viagem: valorCalculado
-        deactivate Tarifa
-        Viagem-->>Sistema: valorCalculado
+        Viagem->>Viagem: calcularValor(tarifa)
+        Viagem-->>Cliente: valorCalculado
         deactivate Viagem
-        Sistema->>PagamentoAPI: processarPagamento(valorCalculado)
+
+        Cliente->>PagamentoAPI: processarPagamento(valorCalculado)
         activate PagamentoAPI
         alt Transacao aprovada
-            PagamentoAPI-->>Sistema: confirmarTransacao()
-            Sistema->>Veiculo: alterarEstado(disponivel)
+            PagamentoAPI-->>Cliente: confirmarTransacao()
+            Cliente->>Veiculo: alterarEstado(disponivel)
             activate Veiculo
-            Veiculo-->>Sistema: estadoAtualizado
+            Veiculo-->>Cliente: estadoAtualizado
             deactivate Veiculo
-            Sistema-->>Cliente: resumoViagem
+            Cliente-->>ClienteAtor: resumoViagem
         else Transacao recusada
-            PagamentoAPI-->>Sistema: transacaoRecusada
-            Sistema-->>Cliente: pendenciaFinanceira
+            PagamentoAPI-->>Cliente: transacaoRecusada
+            Cliente-->>ClienteAtor: pendenciaFinanceira
         end
         deactivate PagamentoAPI
     else Estacionamento fora da area permitida
-        Zona-->>Cliente: reposicionarVeiculo
+        Zona-->>ClienteAtor: reposicionarVeiculo
     end
-    deactivate Sistema
+
+    deactivate Zona
+    deactivate Cliente
 ```
 
 ## UC06 - Solicitar Desconto Acadêmico
-
 ```mermaid
 sequenceDiagram
-    actor Cliente
-    participant Sistema
+    actor ClienteAtor as Cliente
+    participant Cliente
     participant Administrador
 
-    Cliente->>Sistema: atualizarDados(nome, email, documentoAcademico, dataNascimento)
-    activate Sistema
-    Sistema->>Administrador: validarCadastro()
+    ClienteAtor->>Cliente: atualizarDados(nome, email, documentoAcademico, dataNascimento)
+    activate Cliente
+    Cliente->>Administrador: validarCadastro()
     activate Administrador
     alt Comprovante aceito
-        Administrador-->>Cliente: descontoHabilitado
+        Administrador-->>ClienteAtor: descontoHabilitado
     else Solicitacao pendente
-        Administrador-->>Cliente: analisePendente
+        Administrador-->>ClienteAtor: analisePendente
     else Comprovante invalido
-        Administrador-->>Cliente: comprovanteInvalido
+        Administrador-->>ClienteAtor: comprovanteInvalido
     end
     deactivate Administrador
-    deactivate Sistema
+    deactivate Cliente
 ```
 
 ## UC07 - Cadastrar Veículo
-
 ```mermaid
 sequenceDiagram
-    actor Administrador
-    participant Sistema
+    actor AdministradorAtor as Administrador
+    participant Administrador
     participant Veiculo
 
-    Administrador->>Sistema: cadastrarVeiculo(veiculo)
-    activate Sistema
-    Sistema->>Veiculo: alterarEstado(disponivel)
+    AdministradorAtor->>Administrador: cadastrarVeiculo(veiculo)
+    activate Administrador
+    Administrador->>Veiculo: alterarEstado(disponivel)
     activate Veiculo
     alt Cadastro valido
-        Veiculo-->>Administrador: cadastroConfirmado
+        Veiculo-->>AdministradorAtor: cadastroConfirmado
     else Identificador duplicado
-        Veiculo-->>Administrador: identificadorDuplicado
+        Veiculo-->>AdministradorAtor: identificadorDuplicado
     else Dados invalidos
-        Veiculo-->>Administrador: dadosInvalidos
+        Veiculo-->>AdministradorAtor: dadosInvalidos
     end
     deactivate Veiculo
-    deactivate Sistema
+    deactivate Administrador
 ```
 
 ## UC08 - Gerenciar Frota
-
 ```mermaid
 sequenceDiagram
-    actor Administrador
-    participant Sistema
+    actor AdministradorAtor as Administrador
+    participant Administrador
     participant Veiculo
     participant OrdemDeServico
 
-    Administrador->>Sistema: emitirRelatorio(periodo)
-    activate Sistema
-    Sistema->>Veiculo: atualizarPosicao(lat, lon)
+    AdministradorAtor->>Administrador: emitirRelatorio(periodo)
+    activate Administrador
+    Administrador->>Veiculo: atualizarPosicao(lat, lon)
     activate Veiculo
     Veiculo->>Veiculo: atualizarNivelBateria(nivel)
-    Veiculo-->>Sistema: dadosFrotaAtualizados
+    Veiculo-->>Administrador: dadosFrotaAtualizados
     alt Bateria critica ou defeito
-        Sistema->>OrdemDeServico: abrir()
+        Administrador->>OrdemDeServico: abrir()
         activate OrdemDeServico
-        OrdemDeServico-->>Administrador: ordemAberta
+        OrdemDeServico-->>AdministradorAtor: ordemAberta
         deactivate OrdemDeServico
     else Falha de telemetria
-        Veiculo-->>Administrador: ultimosDadosConhecidos
+        Veiculo-->>AdministradorAtor: ultimosDadosConhecidos
     end
     deactivate Veiculo
-    deactivate Sistema
+    deactivate Administrador
 ```
 
 ## UC09 - Gerenciar Tarifas
-
 ```mermaid
 sequenceDiagram
-    actor Administrador
-    participant Sistema
+    actor AdministradorAtor as Administrador
+    participant Administrador
     participant Tarifa
 
-    Administrador->>Sistema: configurarTarifa(tarifa)
-    activate Sistema
-    Sistema->>Tarifa: calcularValor(distancia, tempo)
+    AdministradorAtor->>Administrador: configurarTarifa(tarifa)
+    activate Administrador
+    Administrador->>Tarifa: calcularValor(distancia, tempo)
     activate Tarifa
     alt Valores validos
-        Tarifa-->>Administrador: configuracaoSalva
+        Tarifa-->>AdministradorAtor: configuracaoSalva
     else Valores invalidos
-        Tarifa-->>Administrador: erroConfiguracao
+        Tarifa-->>AdministradorAtor: erroConfiguracao
     end
     deactivate Tarifa
-    deactivate Sistema
+    deactivate Administrador
 ```
 
 ## UC10 - Gerenciar Zonas
-
 ```mermaid
 sequenceDiagram
-    actor Administrador
-    participant Sistema
+    actor AdministradorAtor as Administrador
+    participant Administrador
     participant Regulamentacao
     participant Zona
 
-    Administrador->>Sistema: definirZona(zona)
-    activate Sistema
-    Sistema->>Regulamentacao: estaVigente(data)
+    AdministradorAtor->>Administrador: definirZona(zona)
+    activate Administrador
+    Administrador->>Regulamentacao: estaVigente(data)
     activate Regulamentacao
     alt Regulamentacao vigente
-        Regulamentacao-->>Sistema: regulamentacaoAplicavel
-        Sistema->>Zona: validarPosicao(posicao)
+        Regulamentacao-->>Administrador: regulamentacaoAplicavel
+        Administrador->>Zona: validarPosicao(posicao)
         activate Zona
         alt Configuracao valida
-            Zona-->>Administrador: zonaSalva
+            Zona-->>AdministradorAtor: zonaSalva
         else Geometria invalida
-            Zona-->>Administrador: erroGeometria
+            Zona-->>AdministradorAtor: erroGeometria
         else Conflito entre zonas
-            Zona-->>Administrador: erroConflito
+            Zona-->>AdministradorAtor: erroConflito
         end
         deactivate Zona
     else Sem regulamentacao vigente
-        Regulamentacao-->>Administrador: semRegraVigente
+        Regulamentacao-->>AdministradorAtor: semRegraVigente
     end
     deactivate Regulamentacao
-    deactivate Sistema
+    deactivate Administrador
 ```
 
 ## UC11 - Emitir Relatório Consolidado
-
 ```mermaid
 sequenceDiagram
-    actor Administrador
-    participant Sistema
+    actor AdministradorAtor as Administrador
+    participant Administrador
     participant Relatorio
 
-    Administrador->>Sistema: emitirRelatorio(periodo)
-    activate Sistema
-    Sistema->>Relatorio: gerarConsolidado(periodoInicio, periodoFim)
+    AdministradorAtor->>Administrador: emitirRelatorio(periodo)
+    activate Administrador
+    Administrador->>Relatorio: gerarConsolidado(periodoInicio, periodoFim)
     activate Relatorio
     Relatorio->>Relatorio: gerarPorCliente(cliente)
     Relatorio->>Relatorio: gerarPorVeiculo(veiculo)
     Relatorio->>Relatorio: gerarPorZona(zona)
     alt Dados suficientes
-        Relatorio-->>Administrador: exportar()
+        Relatorio-->>AdministradorAtor: exportar()
     else Dados insuficientes
-        Relatorio-->>Administrador: erroGeracao
+        Relatorio-->>AdministradorAtor: erroGeracao
     end
     deactivate Relatorio
-    deactivate Sistema
+    deactivate Administrador
 ```
 
 ## UC12 - Atualizar Regulamentações
-
 ```mermaid
 sequenceDiagram
     actor RegulamentadorMunicipal
@@ -313,32 +303,30 @@ sequenceDiagram
 ```
 
 ## UC13 - Gerenciar Transação
-
 ```mermaid
 sequenceDiagram
-    participant Cliente
+    actor ClienteAtor as Cliente
     participant PagamentoAPI
 
-    Cliente->>PagamentoAPI: validarCartao(dadosCartao)
+    ClienteAtor->>PagamentoAPI: validarCartao(dadosCartao)
     activate PagamentoAPI
     alt Cartao valido
-        PagamentoAPI-->>Cliente: cartaoValido
-        Cliente->>PagamentoAPI: processarPagamento(valor)
+        PagamentoAPI-->>ClienteAtor: cartaoValido
+        ClienteAtor->>PagamentoAPI: processarPagamento(valor)
         alt Transacao aprovada
-            PagamentoAPI-->>Cliente: confirmarTransacao()
+            PagamentoAPI-->>ClienteAtor: confirmarTransacao()
         else Transacao recusada
-            PagamentoAPI-->>Cliente: transacaoRecusada
+            PagamentoAPI-->>ClienteAtor: transacaoRecusada
         else Indisponibilidade do servico
-            PagamentoAPI-->>Cliente: falhaTemporaria
+            PagamentoAPI-->>ClienteAtor: falhaTemporaria
         end
     else Cartao invalido
-        PagamentoAPI-->>Cliente: erroCartao
+        PagamentoAPI-->>ClienteAtor: erroCartao
     end
     deactivate PagamentoAPI
 ```
 
 ## UC14 - Aplicar Limite de Velocidade
-
 ```mermaid
 sequenceDiagram
     participant Zona
@@ -358,13 +346,15 @@ sequenceDiagram
 ```
 
 ## UC15 - Realizar Manutenção
-
 ```mermaid
 sequenceDiagram
-    actor EquipeOperacional
+    actor EquipeOperacionalAtor as EquipeOperacional
+    participant EquipeOperacional
     participant OrdemDeServico
     participant Veiculo
 
+    EquipeOperacionalAtor->>EquipeOperacional: executarOrdem(ordem)
+    activate EquipeOperacional
     EquipeOperacional->>OrdemDeServico: atualizarStatus(em_execucao)
     activate OrdemDeServico
     OrdemDeServico-->>EquipeOperacional: statusAtualizado
@@ -372,26 +362,22 @@ sequenceDiagram
 
     EquipeOperacional->>Veiculo: alterarEstado(em_manutencao)
     activate Veiculo
-
     alt Manutencao concluida
-        Veiculo-->>EquipeOperacional: manutencaoRealizada
-
+        Veiculo-->>EquipeOperacionalAtor: manutencaoRealizada
         EquipeOperacional->>OrdemDeServico: atualizarStatus(concluida)
         activate OrdemDeServico
-        OrdemDeServico-->>EquipeOperacional: ordemConcluida
+        OrdemDeServico-->>EquipeOperacionalAtor: ordemConcluida
         deactivate OrdemDeServico
-
         EquipeOperacional->>Veiculo: alterarEstado(disponivel)
-        Veiculo-->>EquipeOperacional: veiculoDisponivel
-
+        Veiculo-->>EquipeOperacionalAtor: veiculoDisponivel
     else Manutencao nao concluida
-        Veiculo-->>EquipeOperacional: manutencaoPendente
-
+        Veiculo-->>EquipeOperacionalAtor: manutencaoPendente
         EquipeOperacional->>OrdemDeServico: atualizarStatus(pendente)
         activate OrdemDeServico
-        OrdemDeServico-->>EquipeOperacional: ordemPendente
+        OrdemDeServico-->>EquipeOperacionalAtor: ordemPendente
         deactivate OrdemDeServico
     end
-
     deactivate Veiculo
+    deactivate EquipeOperacional
 ```
+
