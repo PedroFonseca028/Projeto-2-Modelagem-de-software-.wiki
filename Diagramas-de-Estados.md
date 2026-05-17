@@ -1,5 +1,3 @@
-# Diagramas de Estados - Sistema de Micromobilidade Urbana
-
 ---
 ## Diagrama de estados da Classe "Cliente"
 
