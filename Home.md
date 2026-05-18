@@ -1,4 +1,4 @@
-# Documentação de Modelagem – Sistema de Gerenciamento de Cinema
+# Documentação de Modelagem  
 
 ## [👤 Casos de Uso](https://github.com/PedroFonseca028/Projeto-2-Modelagem-de-software-/wiki/Casos-de-Uso)
 ## [👤 Diagramas de Atividades]()
